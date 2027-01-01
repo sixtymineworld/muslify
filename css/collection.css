@@ -252,10 +252,10 @@
 }
 
 .collection-img {
-  width: auto;
-  height: auto;
-  max-width: 90%;
-  max-height: 90%;
+  width: 100%;
+  height: 100%;
+  max-width: 92%;
+  max-height: 92%;
   object-fit: contain;
   filter: drop-shadow(0 14px 20px rgba(17, 17, 17, 0.08));
   transform: translate3d(0, 0, 0);
@@ -535,8 +535,22 @@
   }
 
   .collection-frame {
-    padding: 14px;
-    aspect-ratio: 3 / 3.6;
+    padding: 12px;
+    aspect-ratio: 1 / 1.1;
+    transform: none;
+    transform-style: flat;
+  }
+
+  .collection-img {
+    max-width: 100%;
+    max-height: 100%;
+    filter: drop-shadow(0 8px 14px rgba(17, 17, 17, 0.1));
+    transform: none;
+  }
+
+  .collection-card:hover .collection-img {
+    transform: none;
+    filter: drop-shadow(0 8px 14px rgba(17, 17, 17, 0.1));
   }
 
   .utility-bar {
