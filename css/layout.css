@@ -514,6 +514,16 @@
 
   .footer-columns {
     grid-template-columns: repeat(2, 1fr);
+    gap: 36px 28px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: 460px;
+  }
+
+  .footer-top {
+    margin-bottom: 40px;
   }
 }
 
