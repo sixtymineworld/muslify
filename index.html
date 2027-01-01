@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>muslify | Ціни на музичні інструменти в Україні</title>
+  <meta name="description" content="Порівняння цін на гітари, роялі, цифрові піаніно, ударні та підсилювачі у 48 музичних магазинах України. Історія цін за рік.">
+  <meta property="og:title" content="muslify | Ціни на музичні інструменти в Україні">
+  <meta property="og:description" content="Порівняння цін на гітари, роялі, цифрові піаніно, ударні та підсилювачі у 48 музичних магазинах України.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='Helvetica,Arial,sans-serif' font-size='17' font-weight='700'%3Em%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Wix+Madefor+Display:wght@400..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/assistant.css">
+  <link rel="stylesheet" href="css/cursor.css">
+
+  <script src="js/data.js" defer></script>
+  <script src="js/products-db.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/chart.js" defer></script>
+  <script src="js/watchlist.js" defer></script>
+  <script src="js/assistant.js" defer></script>
+  <script src="js/cursor.js" defer></script>
+</head>
+<body>
+  <a href="#top" class="skip-link">Перейти до вмісту</a>
+
+  <header class="site-header is-over-hero" id="siteHeader">
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+          <span>Меню</span>
+        </button>
+
+        <nav class="primary-nav" aria-label="Основна навігація">
+          <button class="nav-trigger" type="button" data-mega="highlights" aria-expanded="false" aria-controls="megaMenu">Добірки</button>
+          <button class="nav-trigger" type="button" data-mega="strings" aria-expanded="false" aria-controls="megaMenu">Струнні</button>
+          <button class="nav-trigger" type="button" data-mega="keys" aria-expanded="false" aria-controls="megaMenu">Клавішні</button>
+          <button class="nav-trigger" type="button" data-mega="drums" aria-expanded="false" aria-controls="megaMenu">Ударні</button>
+          <button class="nav-trigger" type="button" data-mega="amps" aria-expanded="false" aria-controls="megaMenu">Підсилювачі</button>
+        </nav>
+      </div>
+
+      <a href="#top" class="brand-logo" aria-label="muslify, на головну">muslify</a>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" id="focusSearchBtn" aria-label="Пошук інструментів">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="16.2" y1="16.2" x2="21" y2="21"/>
+          </svg>
+        </button>
+        <a href="#price-history" class="icon-btn hide-xs" aria-label="Історія цін">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="3 17 9 11 13 15 21 7"/>
+            <polyline points="16 7 21 7 21 12"/>
+          </svg>
+        </a>
+        <button class="icon-btn" type="button" id="watchlistTriggerBtn" aria-label="Відстежувані ціни: 3" aria-expanded="false" aria-controls="watchlistDrawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 4h12v16l-6-4-6 4V4z"/>
+          </svg>
+          <span id="headerTrackCount">(3)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mega-menu" id="megaMenu" role="region" aria-label="Каталог категорій">
+      <div class="mega-grid" id="megaGridContent"></div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="Мобільне меню">
+    <div class="mobile-accordion-item">
+      <button class="mobile-acc-btn" type="button" aria-expanded="true">
+        <span>Струнні</span><span>−</span>
+      </button>
+      <div class="mobile-acc-panel is-open">
+        <div>
+          <p class="mega-col-title">Категорії</p>
+          <ul class="mega-list">
+            <li><a href="strings.html#acoustic">Акустичні гітари</a></li>
+            <li><a href="strings.html#electric">Електрогітари</a></li>
+            <li><a href="strings.html#bass">Бас-гітари</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mega-col-title">Бренди</p>
+          <ul class="mega-list">
+            <li><a href="strings.html">Yamaha</a></li>
+            <li><a href="strings.html">Fender</a></li>
+            <li><a href="strings.html">Taylor</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-accordion-item">
+      <button class="mobile-acc-btn" type="button" aria-expanded="false">
+        <span>Клавішні</span><span>+</span>
+      </button>
+      <div class="mobile-acc-panel">
+        <div>
+          <p class="mega-col-title">Типи</p>
+          <ul class="mega-list">
+            <li><a href="#products" data-filter-jump="keys">Цифрові піаніно</a></li>
+            <li><a href="#products" data-filter-jump="keys">Сценічні синтезатори</a></li>
+            <li><a href="#products" data-filter-jump="keys">MIDI-клавіатури</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mega-col-title">Бренди</p>
+          <ul class="mega-list">
+            <li><a href="#products" data-filter-jump="keys">Roland</a></li>
+            <li><a href="#products" data-filter-jump="keys">Korg</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-accordion-item">
+      <button class="mobile-acc-btn" type="button" aria-expanded="false">
+        <span>Ударні та підсилювачі</span><span>+</span>
+      </button>
+      <div class="mobile-acc-panel">
+        <div>
+          <p class="mega-col-title">Ударні</p>
+          <ul class="mega-list">
+            <li><a href="#products" data-filter-jump="drums">Акустичні установки</a></li>
+            <li><a href="#products" data-filter-jump="drums">Набори тарілок</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mega-col-title">Підсилювачі</p>
+          <ul class="mega-list">
+            <li><a href="#products" data-filter-jump="amps">Лампові комбо</a></li>
+            <li><a href="#products" data-filter-jump="amps">Гітарні кабінети</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-media">
+        <video
+          id="heroVideo"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="assets/images/str-lespaul-ebony.jpg"
+          aria-hidden="true"
+        >
+          <source src="assets/video/hero-stage.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-scroll-dim" aria-hidden="true"></div>
+
+      <div class="hero-content-bar">
+        <div class="hero-copy-block">
+          <h1 class="hero-title" id="heroHeading">Ціни на музичні інструменти</h1>
+          <p class="hero-subtitle">Наявність та прайси у 48 музичних магазинах України</p>
+
+          <form class="hero-search" id="heroSearchForm" role="search" aria-label="Пошук музичних інструментів">
+            <label for="heroSearchInput" class="sr-only">Назва моделі або бренду</label>
+            <input
+              type="search"
+              id="heroSearchInput"
+              placeholder="Yamaha FG830, Roland FP-30X, Fender, Marshall..."
+              autocomplete="off"
+            >
+            <button type="submit" class="btn-rect">Знайти</button>
+          </form>
+        </div>
+
+        <div class="hero-quick-tabs" aria-label="Швидкі розділи">
+          <a href="strings.html" class="is-current">Каталог струнних</a>
+          <a href="#products">Популярні</a>
+          <a href="#price-history">Динаміка цін</a>
+          <button type="button" class="hero-video-toggle" id="heroVideoToggle" aria-label="Поставити фонове відео на паузу" aria-pressed="false">
+            <span id="heroVideoToggleLabel">Пауза</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="category-splits" id="categories" aria-label="Основні категорії інструментів">
+      <article class="cat-tile">
+        <img
+          class="cat-photo cat-photo--strings"
+          src="assets/images/cat-strings.jpg"
+          alt="Бас-гітара Fender біля стіни в теплому світлі"
+          loading="lazy"
+          decoding="async"
+        >
+        <div class="cat-caption">
+          <h2 class="cat-title">Струнні</h2>
+          <p class="cat-sub">Акустика, електро- та бас-гітари від 6 400 ₴</p>
+          <a href="strings.html" class="btn-rect">Відкрити каталог</a>
+        </div>
+      </article>
+
+      <article class="cat-tile">
+        <img
+          class="cat-photo cat-photo--keys"
+          src="assets/images/cat-keys.jpg"
+          alt="Чорний рояль у світлій залі"
+          loading="lazy"
+          decoding="async"
+        >
+        <div class="cat-caption">
+          <h2 class="cat-title">Клавішні</h2>
+          <p class="cat-sub">Роялі, цифрові піаніно та синтезатори у 32 магазинах</p>
+          <a href="#products" class="btn-rect" data-filter-jump="keys">Порівняти</a>
+        </div>
+      </article>
+
+      <article class="cat-tile">
+        <img
+          class="cat-photo cat-photo--drums"
+          src="assets/images/cat-drums.jpg"
+          alt="Ударна установка та тарілки у студії"
+          loading="lazy"
+          decoding="async"
+        >
+        <div class="cat-caption">
+          <h2 class="cat-title">Ударні</h2>
+          <p class="cat-sub">Установки, малі барабани та бронзові тарілки</p>
+          <a href="#products" class="btn-rect" data-filter-jump="drums">Переглянути</a>
+        </div>
+      </article>
+
+      <article class="cat-tile">
+        <img
+          class="cat-photo cat-photo--amps"
+          src="assets/images/cat-amps.jpg"
+          alt="Гітарний комбопідсилювач Fender у студії"
+          loading="lazy"
+          decoding="async"
+        >
+        <div class="cat-caption">
+          <h2 class="cat-title">Підсилювачі</h2>
+          <p class="cat-sub">Лампові комбо, голови та гітарні кабінети</p>
+          <a href="#products" class="btn-rect" data-filter-jump="amps">Порівняти</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="product-section" id="products" aria-labelledby="productsHeading">
+      <div class="section-head">
+        <div class="section-head-left">
+          <h2 class="section-title" id="productsHeading">Популярні моделі</h2>
+          <div class="filter-bar" role="tablist" aria-label="Фільтр за категорією">
+            <button class="filter-chip is-active" type="button" role="tab" aria-selected="true" data-filter="all">Усі</button>
+            <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="strings">Струнні</button>
+            <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="keys">Клавішні</button>
+            <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="drums">Ударні</button>
+            <button class="filter-chip" type="button" role="tab" aria-selected="false" data-filter="amps">Підсилювачі</button>
+          </div>
+        </div>
+        <a href="#products" class="link-underlined" id="resetFilterLink">Скинути фільтр</a>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-category="strings" data-search="yamaha fg830 natural акустична гітара дредноут струнні">
+          <a href="product.html?id=yamaha-fg830" class="product-frame" aria-label="Yamaha FG830 Natural у 18 магазинах">
+            <img class="product-img" src="assets/images/cutouts/yamaha-fg830.png" alt="Акустична гітара Yamaha FG830 Natural" loading="lazy" decoding="async">
+          </a>
+          <div class="product-meta-top">
+            <span>Yamaha</span>
+            <span class="product-shops">18 магазинів</span>
+          </div>
+          <div class="product-main-row">
+            <h3 class="product-name"><a href="product.html?id=yamaha-fg830">Yamaha FG830 Natural</a></h3>
+            <div class="product-price-col">
+              <span class="price-old">16 200 ₴</span>
+              <span class="price-current is-sale">14 350 ₴</span>
+            </div>
+          </div>
+          <div class="product-delta-row">
+            <span>Від</span>
+            <span class="delta-down">−1 850 ₴ за місяць</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="keys" data-search="roland fp-30x black цифрове піаніно клавішні">
+          <a href="product.html?id=roland-fp30x" class="product-frame" aria-label="Roland FP-30X Black у 14 магазинах">
+            <img class="product-img" src="assets/images/cutouts/roland-fp30x.png" alt="Цифрове піаніно Roland FP-30X" loading="lazy" decoding="async">
+          </a>
+          <div class="product-meta-top">
+            <span>Roland</span>
+            <span class="product-shops">14 магазинів</span>
+          </div>
+          <div class="product-main-row">
+            <h3 class="product-name"><a href="product.html?id=roland-fp30x">Roland FP-30X Black</a></h3>
+            <div class="product-price-col">
+              <span class="price-old">31 400 ₴</span>
+              <span class="price-current is-sale">28 900 ₴</span>
+            </div>
+          </div>
+          <div class="product-delta-row">
+            <span>Від</span>
+            <span class="delta-down">−2 500 ₴ за місяць</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="strings" data-search="lakland skyline 55-01 amber бас гітара струнні">
+          <a href="product.html?id=lakland-5501" class="product-frame" aria-label="Lakland Skyline 55-01 у 7 магазинах">
+            <img class="product-img" src="assets/images/cutouts/lakland-5501.png" alt="П'ятиструнна бас-гітара Lakland Skyline 55-01" loading="lazy" decoding="async">
+          </a>
+          <div class="product-meta-top">
+            <span>Lakland</span>
+            <span class="product-shops">7 магазинів</span>
+          </div>
+          <div class="product-main-row">
+            <h3 class="product-name"><a href="product.html?id=lakland-5501">Skyline 55-01 Quilted Amber</a></h3>
+            <div class="product-price-col">
+              <span class="price-current">54 800 ₴</span>
+            </div>
+          </div>
+          <div class="product-delta-row">
+            <span>Від</span>
+            <span class="delta-up">+900 ₴ за місяць</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="amps" data-search="fender 68 custom princeton reverb ламповий комбопідсилювач підсилювачі">
+          <a href="product.html?id=fender-68-princeton" class="product-frame" aria-label="Fender '68 Custom Princeton у 12 магазинах">
+            <img class="product-img" src="assets/images/cutouts/fender-68-princeton.png" alt="Ламповий комбопідсилювач Fender '68 Custom Princeton Reverb" loading="lazy" decoding="async">
+          </a>
+          <div class="product-meta-top">
+            <span>Fender</span>
+            <span class="product-shops">12 магазинів</span>
+          </div>
+          <div class="product-main-row">
+            <h3 class="product-name"><a href="product.html?id=fender-68-princeton">'68 Custom Princeton Reverb</a></h3>
+            <div class="product-price-col">
+              <span class="price-old">21 800 ₴</span>
+              <span class="price-current is-sale">19 950 ₴</span>
+            </div>
+          </div>
+          <div class="product-delta-row">
+            <span>Від</span>
+            <span class="delta-down">−1 850 ₴ за місяць</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="drums" data-search="gretsch catalina club zildjian k dark ударна установка ударні">
+          <a href="product.html?id=gretsch-catalina-k" class="product-frame" aria-label="Gretsch Catalina Club + Zildjian K у 9 магазинах">
+            <img class="product-img" src="assets/images/cutouts/gretsch-catalina-k.png" alt="Ударна установка Gretsch Catalina Club із тарілками Zildjian" loading="lazy" decoding="async">
+          </a>
+          <div class="product-meta-top">
+            <span>Gretsch / Zildjian</span>
+            <span class="product-shops">9 магазинів</span>
+          </div>
+          <div class="product-main-row">
+            <h3 class="product-name"><a href="product.html?id=gretsch-catalina-k">Catalina Club Jazz + K Dark Set</a></h3>
+            <div class="product-price-col">
+              <span class="price-old">46 500 ₴</span>
+              <span class="price-current is-sale">42 800 ₴</span>
+            </div>
+          </div>
+          <div class="product-delta-row">
+            <span>Від</span>
+            <span class="delta-down">−3 700 ₴ за місяць</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="keys" data-search="korg microkontrol 37 midi контролер синтезатор клавішні">
+          <a href="product.html?id=korg-microkontrol" class="product-frame" aria-label="Korg microKONTROL 37 у 16 магазинах">
+            <img class="product-img" src="assets/images/cutouts/korg-microkontrol.png" alt="Клавішний контролер Korg microKONTROL" loading="lazy" decoding="async">
+          </a>
+          <div class="product-meta-top">
+            <span>Korg</span>
+            <span class="product-shops">16 магазинів</span>
+          </div>
+          <div class="product-main-row">
+            <h3 class="product-name"><a href="product.html?id=korg-microkontrol">microKONTROL 37 Studio</a></h3>
+            <div class="product-price-col">
+              <span class="price-current">18 200 ₴</span>
+            </div>
+          </div>
+          <div class="product-delta-row">
+            <span>Від</span>
+            <span class="delta-flat">Без змін за місяць</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="strings" data-search="taylor 214ce rosewood акустична гітара струнні">
+          <a href="product.html?id=taylor-214ce" class="product-frame" aria-label="Taylor 214ce у 13 магазинах">
+            <img class="product-img" src="assets/images/cutouts/taylor-214ce.png" alt="Акустична гітара Taylor 214ce" loading="lazy" decoding="async">
+          </a>
+          <div class="product-meta-top">
+            <span>Taylor</span>
+            <span class="product-shops">13 магазинів</span>
+          </div>
+          <div class="product-main-row">
+            <h3 class="product-name"><a href="product.html?id=taylor-214ce">Taylor 214ce Grand Auditorium</a></h3>
+            <div class="product-price-col">
+              <span class="price-old">56 500 ₴</span>
+              <span class="price-current is-sale">52 300 ₴</span>
+            </div>
+          </div>
+          <div class="product-delta-row">
+            <span>Від</span>
+            <span class="delta-down">−4 200 ₴ за місяць</span>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="amps" data-search="marshall mg30gfx gold комбопідсилювач підсилювачі">
+          <a href="product.html?id=marshall-mg30gfx" class="product-frame" aria-label="Marshall MG30GFX у 19 магазинах">
+            <img class="product-img" src="assets/images/cutouts/marshall-mg30gfx.png" alt="Комбопідсилювач Marshall MG30GFX" loading="lazy" decoding="async">
+          </a>
+          <div class="product-meta-top">
+            <span>Marshall</span>
+            <span class="product-shops">19 магазинів</span>
+          </div>
+          <div class="product-main-row">
+            <h3 class="product-name"><a href="product.html?id=marshall-mg30gfx">Marshall MG30GFX Gold</a></h3>
+            <div class="product-price-col">
+              <span class="price-current">16 900 ₴</span>
+            </div>
+          </div>
+          <div class="product-delta-row">
+            <span>Від</span>
+            <span class="delta-up">+350 ₴ за місяць</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-search-msg" id="emptySearchMsg" role="status">
+        Нічого не знайшлося. Перевірте назву моделі або скиньте фільтр.
+      </p>
+    </section>
+
+    <section class="editorial-split" id="price-history" aria-labelledby="historyHeading">
+      <div class="editorial-visual-pane">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-tabs" role="tablist" aria-label="Вибір моделі для графіка">
+              <button class="chart-tab is-active" type="button" data-chart-item="piano" role="tab" aria-selected="true">Roland FP-30X</button>
+              <button class="chart-tab" type="button" data-chart-item="guitar" role="tab" aria-selected="false">Yamaha FG830</button>
+              <button class="chart-tab" type="button" data-chart-item="amp" role="tab" aria-selected="false">Fender '68 Custom</button>
+            </div>
+          </div>
+
+          <div class="chart-kpis">
+            <div class="kpi-item">
+              <span>Зараз від</span>
+              <strong id="kpiCurrent">28 900 ₴</strong>
+            </div>
+            <div class="kpi-item">
+              <span>Середня за рік</span>
+              <strong id="kpiAverage">30 825 ₴</strong>
+            </div>
+            <div class="kpi-item">
+              <span>До середньої</span>
+              <strong id="kpiDiff" class="delta-down">−1 925 ₴</strong>
+            </div>
+          </div>
+
+          <div class="chart-svg-wrap">
+            <svg id="priceChartSvg" viewBox="0 0 560 230" role="img" aria-labelledby="chartSvgTitle chartSvgDesc">
+              <title id="chartSvgTitle">Динаміка мінімальної ціни за 12 місяців</title>
+              <desc id="chartSvgDesc">Графік щомісячної найнижчої ціни в гривнях порівняно із середнім показником за рік.</desc>
+              <g stroke="#e4e4e2" stroke-width="1">
+                <line x1="48" y1="28" x2="544" y2="28"/>
+                <line x1="48" y1="84" x2="544" y2="84"/>
+                <line x1="48" y1="140" x2="544" y2="140"/>
+                <line x1="48" y1="192" x2="544" y2="192"/>
+              </g>
+              <g id="chartYLabels" fill="#595959" font-size="10"></g>
+              <line id="chartAvgLine" x1="48" y1="109" x2="544" y2="109" stroke="#767676" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <text id="chartAvgTag" x="544" y="103" text-anchor="end" fill="#4a4a4a" font-size="10">Середня за рік: 30 825 ₴</text>
+              <path id="chartArea" d="" fill="rgba(5, 7, 12, 0.045)"/>
+              <polyline id="chartLine" fill="none" stroke="#111111" stroke-width="1.8" points=""/>
+              <line id="chartHoverGuide" x1="538" y1="28" x2="538" y2="192" stroke="#111111" stroke-width="1" stroke-dasharray="2 2" opacity="0"/>
+              <g id="chartHitZones"></g>
+              <g fill="#4a4a4a" font-size="10" text-anchor="middle">
+                <text x="54" y="214">Січ</text><text x="98" y="214">Лют</text><text x="142" y="214">Бер</text>
+                <text x="186" y="214">Кві</text><text x="230" y="214">Тра</text><text x="274" y="214">Чер</text>
+                <text x="318" y="214">Лип</text><text x="362" y="214">Сер</text><text x="406" y="214">Вер</text>
+                <text x="450" y="214">Жов</text><text x="494" y="214">Лис</text><text x="538" y="214">Гру</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="chart-legend">
+            <div class="legend-items">
+              <span><i class="legend-line" aria-hidden="true"></i>Мінімум місяця</span>
+              <span><i class="legend-dash" aria-hidden="true"></i>Середня за рік</span>
+            </div>
+            <span id="chartPointReadout">Грудень: 28 900 ₴</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-text-pane">
+        <div class="editorial-copy">
+          <h2 class="editorial-title" id="historyHeading">Історія ціни за 12 місяців</h2>
+          <p class="editorial-body">
+            Показуємо, як змінювалася найнижча ціна щомісяця. Так одразу видно, чи це справжня знижка, чи магазин просто переписав цінник напередодні розпродажу.
+          </p>
+          <a href="#newsletter" class="link-underlined">Стежити за ціною</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-split editorial-split--reverse" aria-labelledby="editorialVerifyHeading">
+      <div class="editorial-text-pane">
+        <div class="editorial-copy">
+          <h2 class="editorial-title" id="editorialVerifyHeading">Тільки живий склад в Україні</h2>
+          <p class="editorial-body">
+            Відрізаємо позиції «під замовлення за 4 тижні» та старі вітрини, де товару давно немає. У видачу потрапляють лише інструменти, які реально є на складах українських магазинів із фіксованою ціною у гривні.
+          </p>
+          <a href="#how-it-works" class="link-underlined">Як ми рахуємо</a>
+        </div>
+      </div>
+
+      <div class="editorial-visual-pane editorial-visual-pane--photo">
+        <img
+          class="editorial-full-photo"
+          src="assets/images/editorial-steinway.jpg"
+          alt="Корпус рояля Steinway & Sons"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works" aria-labelledby="howHeading">
+      <h2 class="section-title" id="howHeading">Як це влаштовано</h2>
+      <div class="how-grid">
+        <article>
+          <h3 class="how-step-title">Оновлення щогодини</h3>
+          <p class="how-step-text">Звіряємо прайси й залишки у Музторзі, JAM, Soundmaster, Monkey Music та ще чотирьох десятках українських магазинів.</p>
+        </article>
+        <article>
+          <h3 class="how-step-title">Річний архів цін</h3>
+          <p class="how-step-text">Зберігаємо мінімальну вартість кожної моделі за 12 місяців, щоб було видно реальний рух ціни, а не закреслені цифри на банерах.</p>
+        </article>
+        <article>
+          <h3 class="how-step-title">Купівля напряму</h3>
+          <p class="how-step-text">Ми нічого не продаємо і не додаємо комісію. Ви обираєте магазин із найкращими умовами та замовляєте одразу у продавця.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="newsletter-band" id="newsletter" aria-labelledby="newsletterHeading">
+      <div class="newsletter-inner">
+        <div class="newsletter-copy">
+          <h2 class="newsletter-title" id="newsletterHeading">Сповіщення про знижки</h2>
+          <p class="newsletter-desc">Раз на тиждень надсилаємо короткий список інструментів, які помітно впали в ціні. Без спаму.</p>
+        </div>
+
+        <div class="newsletter-form-wrap">
+          <form class="newsletter-form" id="newsletterForm">
+            <label for="newsletterEmail" class="sr-only">Електронна пошта</label>
+            <input type="email" id="newsletterEmail" placeholder="name@example.com" required>
+            <button type="submit">Підписатись</button>
+          </form>
+          <p class="newsletter-status" id="newsletterStatus" role="status">
+            Готово, пошту додано до розсилки.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-columns">
+      <div>
+        <a href="#top" class="brand-logo">muslify</a>
+        <p class="footer-brand-note">Порівняння цін на музичні інструменти та студійне залізо в українських магазинах.</p>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Категорії</h2>
+        <ul class="footer-links">
+          <li><a href="strings.html">Гітари та баси</a></li>
+          <li><a href="#products" data-filter-jump="keys">Роялі та клавішні</a></li>
+          <li><a href="#products" data-filter-jump="drums">Ударні та тарілки</a></li>
+          <li><a href="#products" data-filter-jump="amps">Підсилювачі й кабінети</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Ціни</h2>
+        <ul class="footer-links">
+          <li><a href="#price-history">Динаміка за 12 місяців</a></li>
+          <li><a href="#products">Подешевшали за місяць</a></li>
+          <li><a href="#how-it-works">Як ми перевіряємо склади</a></li>
+          <li><a href="#newsletter">Щотижневі знижки на пошту</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Магазинам</h2>
+        <ul class="footer-links">
+          <li><a href="#how-it-works">Додати прайс-лист</a></li>
+          <li><a href="#how-it-works">Умови для магазинів</a></li>
+          <li><a href="#how-it-works">Оновлення прайсів</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Про сервіс</h2>
+        <ul class="footer-links">
+          <li><a href="#how-it-works">Хто ми</a></li>
+          <li><a href="#newsletter">Зв'язатися з редакцією</a></li>
+          <li><a href="#top">Конфіденційність</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 muslify. Ціни вказані у гривнях (₴) за даними магазинів.</span>
+
+      <div class="locale-static">
+        <span>UA</span>
+        <span>·</span>
+        <span>₴ UAH</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="custom-cursor-layer" id="customCursorLayer" aria-hidden="true">
+    <div class="cursor-reticle" id="cursorReticle"></div>
+    <div class="cursor-tag" id="cursorTag"></div>
+  </div>
+
+</body>
+</html>

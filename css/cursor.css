@@ -1,0 +1,111 @@
+/* ==========================================================================
+   CUSTOM ARCHITECTURAL CURSOR (DESKTOP FINE POINTER ONLY)
+   ========================================================================== */
+.custom-cursor-layer {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea {
+    cursor: text;
+  }
+
+  body.has-custom-cursor select {
+    cursor: pointer;
+  }
+
+  .custom-cursor-layer {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-cursor);
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .cursor-reticle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    margin-top: -7px;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 0.16s ease;
+  }
+
+  .cursor-reticle::before,
+  .cursor-reticle::after {
+    content: "";
+    position: absolute;
+    background-color: var(--cursor-color, #ffffff);
+    transition: transform 0.22s var(--ease), background-color 0.16s ease;
+  }
+
+  .cursor-reticle::before {
+    top: 6.5px;
+    left: 0;
+    width: 14px;
+    height: 1px;
+  }
+
+  .cursor-reticle::after {
+    left: 6.5px;
+    top: 0;
+    width: 1px;
+    height: 14px;
+  }
+
+  .cursor-tag {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #111111;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 6px 11px;
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 0.16s ease;
+  }
+
+  .custom-cursor-layer.is-visible .cursor-reticle {
+    opacity: 1;
+  }
+
+  .custom-cursor-layer.is-on-light {
+    --cursor-color: #111111;
+  }
+
+  .custom-cursor-layer.is-interactive .cursor-reticle::before {
+    transform: rotate(45deg) scaleX(1.25);
+  }
+
+  .custom-cursor-layer.is-interactive .cursor-reticle::after {
+    transform: rotate(45deg) scaleY(1.25);
+  }
+
+  .custom-cursor-layer.is-media .cursor-tag {
+    opacity: 1;
+  }
+
+  .custom-cursor-layer.is-input .cursor-reticle,
+  .custom-cursor-layer.is-input .cursor-tag {
+    opacity: 0;
+  }
+}
