@@ -256,4 +256,8 @@ body.drawer-open .assistant-widget {
   .assistant-log {
     max-height: min(300px, 46svh);
   }
+
+  .assistant-input {
+    font-size: 1rem;
+  }
 }

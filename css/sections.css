@@ -812,6 +812,7 @@
 
   .hero-search input {
     font-size: 1rem;
+    min-height: 48px;
     padding: 14px 16px;
   }
 
@@ -840,6 +841,11 @@
   .cat-tile {
     min-height: 320px;
     padding: 28px 16px 24px;
+    transform-style: flat;
+  }
+
+  .cat-photo {
+    transform: scale(1.01);
   }
 
   .product-section {
@@ -878,6 +884,12 @@
 
   .product-meta-top {
     font-size: 0.625rem;
+    gap: 2px 6px;
+    flex-wrap: wrap;
+  }
+
+  .product-delta-row {
+    flex-wrap: wrap;
     gap: 4px;
   }
 
@@ -893,6 +905,19 @@
 
   .editorial-visual-pane--photo {
     min-height: 280px;
+  }
+
+  .chart-card {
+    padding: 18px 16px;
+  }
+
+  .chart-kpis {
+    gap: 14px 20px;
+  }
+
+  .legend-items {
+    flex-wrap: wrap;
+    gap: 8px 14px;
   }
 
   .how-section {

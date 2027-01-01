@@ -559,6 +559,20 @@
     gap: 10px 14px;
   }
 
+  .collection-brand-row {
+    font-size: 0.625rem;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+  }
+
+  .collection-search-inline input {
+    font-size: 1rem;
+  }
+
+  .drawer-foot {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
   .filter-check-list {
     grid-template-columns: 1fr;
   }
