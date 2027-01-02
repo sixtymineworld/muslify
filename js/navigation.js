@@ -171,7 +171,7 @@
       buildColHtml(d.col4, d.filter) +
       '<a href="' + featHref + '" class="mega-feature"' + featJump + ">" +
         '<div class="mega-feature-visual">' +
-          '<img src="' + esc(d.image) + '" alt="' + esc(d.imageAlt) + '" loading="lazy" decoding="async">' +
+          '<img src="' + esc((window.MUSLIFY_ASSET_BASE || "") + d.image) + '" alt="' + esc(d.imageAlt) + '" loading="lazy" decoding="async">' +
         "</div>" +
         '<div class="mega-feature-meta">' +
           "<strong>" + esc(d.badge) + "</strong>" +

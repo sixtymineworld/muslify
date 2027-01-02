@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Картка інструмента | muslify</title>
+  <meta name="description" content="Порівняння цін, наявності та умов доставки в музичних магазинах України.">
+  <meta property="og:title" content="Картка інструмента | muslify">
+  <meta property="og:description" content="Порівняння цін, наявності та умов доставки в музичних магазинах України.">
+  <meta property="og:type" content="product">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='Helvetica,Arial,sans-serif' font-size='17' font-weight='700'%3Em%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Wix+Madefor+Display:wght@400..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/collection.css">
+  <link rel="stylesheet" href="/static/css/product.css">
+  <link rel="stylesheet" href="/static/css/assistant.css">
+  <link rel="stylesheet" href="/static/css/cursor.css">
+
+  <script src="/static/js/data.js" defer></script>
+  {{ catalog_json|json_script:"muslify-catalog-data" }}
+  <script>
+    (function () {
+      var el = document.getElementById("muslify-catalog-data");
+      if (!el) return;
+      window.MUSLIFY_ASSET_BASE = "/static/";
+      var payload = JSON.parse(el.textContent);
+      var all = payload.items || [];
+      var byId = payload.byId || {};
+      window.MuslifyProducts = {
+        all: all,
+        byId: byId,
+        byCategory: function (cat) {
+          return all.filter(function (p) { return p.category === cat; });
+        }
+      };
+    })();
+  </script>
+  <script src="/static/js/navigation.js" defer></script>
+  <script src="/static/js/product.js" defer></script>
+  <script src="/static/js/watchlist.js" defer></script>
+  <script src="/static/js/assistant.js" defer></script>
+  <script src="/static/js/cursor.js" defer></script>
+</head>
+<body>
+  <a href="#pdpTitle" class="skip-link">Перейти до товару</a>
+
+  <header class="site-header site-header--solid" id="siteHeader">
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+          <span>Меню</span>
+        </button>
+
+        <nav class="primary-nav" aria-label="Основна навігація">
+          <button class="nav-trigger" type="button" data-mega="highlights" aria-expanded="false" aria-controls="megaMenu">Добірки</button>
+          <button class="nav-trigger" type="button" data-mega="strings" aria-expanded="false" aria-controls="megaMenu">Струнні</button>
+          <button class="nav-trigger" type="button" data-mega="keys" aria-expanded="false" aria-controls="megaMenu">Клавішні</button>
+          <button class="nav-trigger" type="button" data-mega="drums" aria-expanded="false" aria-controls="megaMenu">Ударні</button>
+          <button class="nav-trigger" type="button" data-mega="amps" aria-expanded="false" aria-controls="megaMenu">Підсилювачі</button>
+        </nav>
+      </div>
+
+      <a href="index.html" class="brand-logo" aria-label="muslify, на головну">muslify</a>
+
+      <div class="header-actions">
+        <a href="strings.html" class="icon-btn" aria-label="До каталогу">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="16.2" y1="16.2" x2="21" y2="21"/>
+          </svg>
+        </a>
+        <a href="index.html#price-history" class="icon-btn hide-xs" aria-label="Історія цін">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="3 17 9 11 13 15 21 7"/>
+            <polyline points="16 7 21 7 21 12"/>
+          </svg>
+        </a>
+        <button class="icon-btn" type="button" id="watchlistTriggerBtn" aria-label="Відстежувані ціни: 3" aria-expanded="false" aria-controls="watchlistDrawer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 4h12v16l-6-4-6 4V4z"/>
+          </svg>
+          <span id="headerTrackCount">(3)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mega-menu" id="megaMenu" role="region" aria-label="Каталог категорій">
+      <div class="mega-grid" id="megaGridContent"></div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="Мобільне меню">
+    <div class="mobile-accordion-item">
+      <button class="mobile-acc-btn" type="button" aria-expanded="true">
+        <span>Струнні</span><span>−</span>
+      </button>
+      <div class="mobile-acc-panel is-open">
+        <div>
+          <p class="mega-col-title">Категорії</p>
+          <ul class="mega-list">
+            <li><a href="strings.html#acoustic">Акустичні гітари</a></li>
+            <li><a href="strings.html#electric">Електрогітари</a></li>
+            <li><a href="strings.html#bass">Бас-гітари</a></li>
+            <li><a href="strings.html#classical">Класичні гітари</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mega-col-title">Бренди</p>
+          <ul class="mega-list">
+            <li><a href="strings.html">Yamaha</a></li>
+            <li><a href="strings.html">Fender</a></li>
+            <li><a href="strings.html">Taylor</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-accordion-item">
+      <button class="mobile-acc-btn" type="button" aria-expanded="false">
+        <span>Клавішні</span><span>+</span>
+      </button>
+      <div class="mobile-acc-panel">
+        <div>
+          <p class="mega-col-title">Типи</p>
+          <ul class="mega-list">
+            <li><a href="index.html#products">Цифрові піаніно</a></li>
+            <li><a href="index.html#products">Сценічні синтезатори</a></li>
+            <li><a href="index.html#products">MIDI-клавіатури</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mega-col-title">Бренди</p>
+          <ul class="mega-list">
+            <li><a href="index.html#products">Roland</a></li>
+            <li><a href="index.html#products">Korg</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-accordion-item">
+      <button class="mobile-acc-btn" type="button" aria-expanded="false">
+        <span>Ударні та підсилювачі</span><span>+</span>
+      </button>
+      <div class="mobile-acc-panel">
+        <div>
+          <p class="mega-col-title">Ударні</p>
+          <ul class="mega-list">
+            <li><a href="index.html#products">Акустичні установки</a></li>
+            <li><a href="index.html#products">Набори тарілок</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mega-col-title">Підсилювачі</p>
+          <ul class="mega-list">
+            <li><a href="index.html#products">Лампові комбо</a></li>
+            <li><a href="index.html#products">Гітарні кабінети</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="pdp-main">
+    <nav class="pdp-breadcrumbs" id="pdpBreadcrumbs" aria-label="Шлях у каталозі"></nav>
+
+    <section class="pdp-layout" aria-labelledby="pdpTitle">
+      <div class="pdp-media-col">
+        <div class="pdp-photo-frame">
+          <img id="pdpImage" src="/static/assets/images/cutouts/yamaha-fg830.png" alt="" decoding="async">
+        </div>
+
+        <div class="pdp-quick-metrics" aria-label="Коротка статистика ціни">
+          <div>
+            <span class="pdp-metric-label">Мінімум зараз</span>
+            <strong class="pdp-metric-val" id="metricBest"></strong>
+          </div>
+          <div>
+            <span class="pdp-metric-label">Середня за рік</span>
+            <strong class="pdp-metric-val" id="metricAvg"></strong>
+          </div>
+          <div>
+            <span class="pdp-metric-label">Магазинів у базі</span>
+            <strong class="pdp-metric-val" id="metricShops"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-details-col">
+        <div class="pdp-brand-row">
+          <span class="pdp-brand" id="pdpBrand"></span>
+          <span class="pdp-sku" id="pdpSku"></span>
+        </div>
+
+        <h1 class="pdp-title" id="pdpTitle"></h1>
+
+        <div class="pdp-price-line">
+          <span class="pdp-best-price" id="pdpBestPrice"></span>
+          <span class="pdp-price-span" id="pdpPriceSpan"></span>
+        </div>
+
+        <p class="pdp-note" id="pdpNote"></p>
+
+        <div class="pdp-actions">
+          <button type="button" class="pdp-btn-outline" id="pdpTrackBtn" aria-pressed="false">Стежити за ціною</button>
+          <button type="button" class="pdp-btn-solid" id="pdpBuyBestBtn">Купити за мінімальною ціною</button>
+        </div>
+
+        <div class="pdp-stores-block" aria-labelledby="pdpStoresTitle">
+          <div class="pdp-stores-head">
+            <h2 class="pdp-stores-title" id="pdpStoresTitle">Магазини</h2>
+            <div class="pdp-stores-sort">
+              <button type="button" class="store-sort-btn is-active" data-store-filter="all" aria-pressed="true">Усі пропозиції</button>
+              <button type="button" class="store-sort-btn" data-store-filter="instock" aria-pressed="false">В наявності сьогодні</button>
+            </div>
+          </div>
+
+          <div class="pdp-store-list" id="pdpStoreList"></div>
+        </div>
+
+        <div class="pdp-accordions">
+          <div class="pdp-acc-item">
+            <button type="button" class="pdp-acc-trigger" aria-expanded="true">Характеристики</button>
+            <div class="pdp-acc-panel is-open">
+              <table class="pdp-specs-table" id="pdpSpecsTable"></table>
+            </div>
+          </div>
+
+          <div class="pdp-acc-item">
+            <button type="button" class="pdp-acc-trigger" aria-expanded="false">Динаміка ціни за 12 місяців</button>
+            <div class="pdp-acc-panel">
+              <div class="pdp-mini-chart-wrap" id="pdpMiniChart"></div>
+            </div>
+          </div>
+
+          <div class="pdp-acc-item">
+            <button type="button" class="pdp-acc-trigger" aria-expanded="false">Перевірка наявності та гарантія</button>
+            <div class="pdp-acc-panel">
+              <p class="pdp-shipping-text">
+                Ціни та статус складу оновлюються автоматично щогодини за прайс-фідами магазинів. Замовлення, оплата й гарантійне обслуговування оформлюються напряму в обраного продавця без комісії сервісу.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pdp-related" aria-labelledby="relatedHeading">
+      <div class="pdp-related-head">
+        <h2 class="pdp-related-title" id="relatedHeading">Інші моделі в цьому розділі</h2>
+        <a href="strings.html" class="link-underlined">Увесь каталог</a>
+      </div>
+      <div class="collection-grid" id="pdpRelatedGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-columns">
+      <div>
+        <a href="index.html" class="brand-logo">muslify</a>
+        <p class="footer-brand-note">Порівняння цін на музичні інструменти та студійне залізо в українських магазинах.</p>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Струнні</h2>
+        <ul class="footer-links">
+          <li><a href="strings.html#acoustic">Акустичні гітари</a></li>
+          <li><a href="strings.html#electric">Електрогітари</a></li>
+          <li><a href="strings.html#bass">Бас-гітари</a></li>
+          <li><a href="strings.html#classical">Класичні гітари</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Інші розділи</h2>
+        <ul class="footer-links">
+          <li><a href="index.html#products">Роялі та клавішні</a></li>
+          <li><a href="index.html#products">Ударні та тарілки</a></li>
+          <li><a href="index.html#products">Підсилювачі й кабінети</a></li>
+          <li><a href="index.html#price-history">Динаміка за 12 місяців</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Магазинам</h2>
+        <ul class="footer-links">
+          <li><a href="index.html#how-it-works">Додати прайс-лист</a></li>
+          <li><a href="index.html#how-it-works">Умови для магазинів</a></li>
+          <li><a href="index.html#how-it-works">Оновлення прайсів</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Про сервіс</h2>
+        <ul class="footer-links">
+          <li><a href="index.html#how-it-works">Хто ми</a></li>
+          <li><a href="index.html#newsletter">Зв'язатися з редакцією</a></li>
+          <li><a href="index.html">На головну</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 muslify. Ціни вказані у гривнях (₴) за даними магазинів.</span>
+
+      <div class="locale-static">
+        <span>UA</span>
+        <span>·</span>
+        <span>₴ UAH</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="custom-cursor-layer" id="customCursorLayer" aria-hidden="true">
+    <div class="cursor-reticle" id="cursorReticle"></div>
+    <div class="cursor-tag" id="cursorTag"></div>
+  </div>
+
+</body>
+</html>
