@@ -81,7 +81,7 @@
       var tagHtml = item.tag
         ? '<span class="v-tag">' + esc(item.tag) + "</span>"
         : "";
-      var href = "product.html?id=" + encodeURIComponent(item.id);
+      var href = utils.pageUrl("product.html?id=" + encodeURIComponent(item.id));
       var safeBrand = esc(item.brand);
       var safeName = esc(item.name);
       return (

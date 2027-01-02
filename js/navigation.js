@@ -7,6 +7,7 @@
   var utils = window.MuslifyUtils;
   var esc = utils.escapeHtml;
   var assetUrl = utils.assetUrl;
+  var pageUrl = utils.pageUrl;
 
   var heroSection = document.querySelector(".hero");
   var productsSection = document.getElementById("products");
@@ -142,8 +143,8 @@
   window.addEventListener("load", measureLayout, { once: true });
 
   function targetHrefForFilter(filterKey) {
-    if (filterKey === "strings") return "strings.html";
-    return productsSection ? "#products" : "index.html#products";
+    if (filterKey === "strings") return pageUrl("strings.html");
+    return productsSection ? "#products" : pageUrl("index.html#products");
   }
 
   function buildColHtml(colTuple, filterKey) {

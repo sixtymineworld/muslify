@@ -26,6 +26,7 @@
       var el = document.getElementById("muslify-catalog-data");
       if (!el) return;
       window.MUSLIFY_ASSET_BASE = "/static/";
+      window.MUSLIFY_SITE_BASE = "/";
       var payload = JSON.parse(el.textContent);
       var all = payload.items || [];
       var byId = payload.byId || {};
@@ -107,17 +108,17 @@
         <div>
           <p class="mega-col-title">Категорії</p>
           <ul class="mega-list">
-            <li><a href="strings.html#acoustic">Акустичні гітари</a></li>
-            <li><a href="strings.html#electric">Електрогітари</a></li>
-            <li><a href="strings.html#bass">Бас-гітари</a></li>
+            <li><a href="/strings.html#acoustic">Акустичні гітари</a></li>
+            <li><a href="/strings.html#electric">Електрогітари</a></li>
+            <li><a href="/strings.html#bass">Бас-гітари</a></li>
           </ul>
         </div>
         <div>
           <p class="mega-col-title">Бренди</p>
           <ul class="mega-list">
-            <li><a href="strings.html">Yamaha</a></li>
-            <li><a href="strings.html">Fender</a></li>
-            <li><a href="strings.html">Taylor</a></li>
+            <li><a href="/strings.html">Yamaha</a></li>
+            <li><a href="/strings.html">Fender</a></li>
+            <li><a href="/strings.html">Taylor</a></li>
           </ul>
         </div>
       </div>
@@ -206,7 +207,7 @@
         </div>
 
         <div class="hero-quick-tabs" aria-label="Швидкі розділи">
-          <a href="strings.html" class="is-current">Каталог струнних</a>
+          <a href="/strings.html" class="is-current">Каталог струнних</a>
           <a href="#products">Популярні</a>
           <a href="#price-history">Динаміка цін</a>
           <button type="button" class="hero-video-toggle" id="heroVideoToggle" aria-label="Поставити фонове відео на паузу" aria-pressed="false">
@@ -228,7 +229,7 @@
         <div class="cat-caption">
           <h2 class="cat-title">Струнні</h2>
           <p class="cat-sub">Акустика, електро- та бас-гітари від 6 400 ₴</p>
-          <a href="strings.html" class="btn-rect">Відкрити каталог</a>
+          <a href="/strings.html" class="btn-rect">Відкрити каталог</a>
         </div>
       </article>
 
@@ -295,7 +296,7 @@
 
       <div class="product-grid" id="productGrid">
         <article class="product-card" data-category="strings" data-search="yamaha fg830 natural акустична гітара дредноут струнні">
-          <a href="product.html?id=yamaha-fg830" class="product-frame" aria-label="Yamaha FG830 Natural у 18 магазинах">
+          <a href="/product.html?id=yamaha-fg830" class="product-frame" aria-label="Yamaha FG830 Natural у 18 магазинах">
             <img class="product-img" src="/static/assets/images/cutouts/yamaha-fg830.png" alt="Акустична гітара Yamaha FG830 Natural" loading="lazy" decoding="async">
           </a>
           <div class="product-meta-top">
@@ -303,7 +304,7 @@
             <span class="product-shops">18 магазинів</span>
           </div>
           <div class="product-main-row">
-            <h3 class="product-name"><a href="product.html?id=yamaha-fg830">Yamaha FG830 Natural</a></h3>
+            <h3 class="product-name"><a href="/product.html?id=yamaha-fg830">Yamaha FG830 Natural</a></h3>
             <div class="product-price-col">
               <span class="price-old">16 200 ₴</span>
               <span class="price-current is-sale">14 350 ₴</span>
@@ -316,7 +317,7 @@
         </article>
 
         <article class="product-card" data-category="keys" data-search="roland fp-30x black цифрове піаніно клавішні">
-          <a href="product.html?id=roland-fp30x" class="product-frame" aria-label="Roland FP-30X Black у 14 магазинах">
+          <a href="/product.html?id=roland-fp30x" class="product-frame" aria-label="Roland FP-30X Black у 14 магазинах">
             <img class="product-img" src="/static/assets/images/cutouts/roland-fp30x.png" alt="Цифрове піаніно Roland FP-30X" loading="lazy" decoding="async">
           </a>
           <div class="product-meta-top">
@@ -324,7 +325,7 @@
             <span class="product-shops">14 магазинів</span>
           </div>
           <div class="product-main-row">
-            <h3 class="product-name"><a href="product.html?id=roland-fp30x">Roland FP-30X Black</a></h3>
+            <h3 class="product-name"><a href="/product.html?id=roland-fp30x">Roland FP-30X Black</a></h3>
             <div class="product-price-col">
               <span class="price-old">31 400 ₴</span>
               <span class="price-current is-sale">28 900 ₴</span>
@@ -337,7 +338,7 @@
         </article>
 
         <article class="product-card" data-category="strings" data-search="lakland skyline 55-01 amber бас гітара струнні">
-          <a href="product.html?id=lakland-5501" class="product-frame" aria-label="Lakland Skyline 55-01 у 7 магазинах">
+          <a href="/product.html?id=lakland-5501" class="product-frame" aria-label="Lakland Skyline 55-01 у 7 магазинах">
             <img class="product-img" src="/static/assets/images/cutouts/lakland-5501.png" alt="П'ятиструнна бас-гітара Lakland Skyline 55-01" loading="lazy" decoding="async">
           </a>
           <div class="product-meta-top">
@@ -345,7 +346,7 @@
             <span class="product-shops">7 магазинів</span>
           </div>
           <div class="product-main-row">
-            <h3 class="product-name"><a href="product.html?id=lakland-5501">Skyline 55-01 Quilted Amber</a></h3>
+            <h3 class="product-name"><a href="/product.html?id=lakland-5501">Skyline 55-01 Quilted Amber</a></h3>
             <div class="product-price-col">
               <span class="price-current">54 800 ₴</span>
             </div>
@@ -357,7 +358,7 @@
         </article>
 
         <article class="product-card" data-category="amps" data-search="fender 68 custom princeton reverb ламповий комбопідсилювач підсилювачі">
-          <a href="product.html?id=fender-68-princeton" class="product-frame" aria-label="Fender '68 Custom Princeton у 12 магазинах">
+          <a href="/product.html?id=fender-68-princeton" class="product-frame" aria-label="Fender '68 Custom Princeton у 12 магазинах">
             <img class="product-img" src="/static/assets/images/cutouts/fender-68-princeton.png" alt="Ламповий комбопідсилювач Fender '68 Custom Princeton Reverb" loading="lazy" decoding="async">
           </a>
           <div class="product-meta-top">
@@ -365,7 +366,7 @@
             <span class="product-shops">12 магазинів</span>
           </div>
           <div class="product-main-row">
-            <h3 class="product-name"><a href="product.html?id=fender-68-princeton">'68 Custom Princeton Reverb</a></h3>
+            <h3 class="product-name"><a href="/product.html?id=fender-68-princeton">'68 Custom Princeton Reverb</a></h3>
             <div class="product-price-col">
               <span class="price-old">21 800 ₴</span>
               <span class="price-current is-sale">19 950 ₴</span>
@@ -378,7 +379,7 @@
         </article>
 
         <article class="product-card" data-category="drums" data-search="gretsch catalina club zildjian k dark ударна установка ударні">
-          <a href="product.html?id=gretsch-catalina-k" class="product-frame" aria-label="Gretsch Catalina Club + Zildjian K у 9 магазинах">
+          <a href="/product.html?id=gretsch-catalina-k" class="product-frame" aria-label="Gretsch Catalina Club + Zildjian K у 9 магазинах">
             <img class="product-img" src="/static/assets/images/cutouts/gretsch-catalina-k.png" alt="Ударна установка Gretsch Catalina Club із тарілками Zildjian" loading="lazy" decoding="async">
           </a>
           <div class="product-meta-top">
@@ -386,7 +387,7 @@
             <span class="product-shops">9 магазинів</span>
           </div>
           <div class="product-main-row">
-            <h3 class="product-name"><a href="product.html?id=gretsch-catalina-k">Catalina Club Jazz + K Dark Set</a></h3>
+            <h3 class="product-name"><a href="/product.html?id=gretsch-catalina-k">Catalina Club Jazz + K Dark Set</a></h3>
             <div class="product-price-col">
               <span class="price-old">46 500 ₴</span>
               <span class="price-current is-sale">42 800 ₴</span>
@@ -399,7 +400,7 @@
         </article>
 
         <article class="product-card" data-category="keys" data-search="korg microkontrol 37 midi контролер синтезатор клавішні">
-          <a href="product.html?id=korg-microkontrol" class="product-frame" aria-label="Korg microKONTROL 37 у 16 магазинах">
+          <a href="/product.html?id=korg-microkontrol" class="product-frame" aria-label="Korg microKONTROL 37 у 16 магазинах">
             <img class="product-img" src="/static/assets/images/cutouts/korg-microkontrol.png" alt="Клавішний контролер Korg microKONTROL" loading="lazy" decoding="async">
           </a>
           <div class="product-meta-top">
@@ -407,7 +408,7 @@
             <span class="product-shops">16 магазинів</span>
           </div>
           <div class="product-main-row">
-            <h3 class="product-name"><a href="product.html?id=korg-microkontrol">microKONTROL 37 Studio</a></h3>
+            <h3 class="product-name"><a href="/product.html?id=korg-microkontrol">microKONTROL 37 Studio</a></h3>
             <div class="product-price-col">
               <span class="price-current">18 200 ₴</span>
             </div>
@@ -419,7 +420,7 @@
         </article>
 
         <article class="product-card" data-category="strings" data-search="taylor 214ce rosewood акустична гітара струнні">
-          <a href="product.html?id=taylor-214ce" class="product-frame" aria-label="Taylor 214ce у 13 магазинах">
+          <a href="/product.html?id=taylor-214ce" class="product-frame" aria-label="Taylor 214ce у 13 магазинах">
             <img class="product-img" src="/static/assets/images/cutouts/taylor-214ce.png" alt="Акустична гітара Taylor 214ce" loading="lazy" decoding="async">
           </a>
           <div class="product-meta-top">
@@ -427,7 +428,7 @@
             <span class="product-shops">13 магазинів</span>
           </div>
           <div class="product-main-row">
-            <h3 class="product-name"><a href="product.html?id=taylor-214ce">Taylor 214ce Grand Auditorium</a></h3>
+            <h3 class="product-name"><a href="/product.html?id=taylor-214ce">Taylor 214ce Grand Auditorium</a></h3>
             <div class="product-price-col">
               <span class="price-old">56 500 ₴</span>
               <span class="price-current is-sale">52 300 ₴</span>
@@ -440,7 +441,7 @@
         </article>
 
         <article class="product-card" data-category="amps" data-search="marshall mg30gfx gold комбопідсилювач підсилювачі">
-          <a href="product.html?id=marshall-mg30gfx" class="product-frame" aria-label="Marshall MG30GFX у 19 магазинах">
+          <a href="/product.html?id=marshall-mg30gfx" class="product-frame" aria-label="Marshall MG30GFX у 19 магазинах">
             <img class="product-img" src="/static/assets/images/cutouts/marshall-mg30gfx.png" alt="Комбопідсилювач Marshall MG30GFX" loading="lazy" decoding="async">
           </a>
           <div class="product-meta-top">
@@ -448,7 +449,7 @@
             <span class="product-shops">19 магазинів</span>
           </div>
           <div class="product-main-row">
-            <h3 class="product-name"><a href="product.html?id=marshall-mg30gfx">Marshall MG30GFX Gold</a></h3>
+            <h3 class="product-name"><a href="/product.html?id=marshall-mg30gfx">Marshall MG30GFX Gold</a></h3>
             <div class="product-price-col">
               <span class="price-current">16 900 ₴</span>
             </div>
@@ -609,7 +610,7 @@
       <div>
         <h2 class="footer-heading">Категорії</h2>
         <ul class="footer-links">
-          <li><a href="strings.html">Гітари та баси</a></li>
+          <li><a href="/strings.html">Гітари та баси</a></li>
           <li><a href="#products" data-filter-jump="keys">Роялі та клавішні</a></li>
           <li><a href="#products" data-filter-jump="drums">Ударні та тарілки</a></li>
           <li><a href="#products" data-filter-jump="amps">Підсилювачі й кабінети</a></li>

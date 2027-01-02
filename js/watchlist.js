@@ -58,7 +58,7 @@
       '<div class="watchlist-list" id="watchlistItems"></div>' +
     "</div>" +
     '<div class="watchlist-foot">' +
-      '<a href="index.html#newsletter" class="watchlist-foot-link" id="watchlistAlertLink">Налаштувати поштові сповіщення</a>' +
+      '<a href="' + utils.pageUrl("index.html#newsletter") + '" class="watchlist-foot-link" id="watchlistAlertLink">Налаштувати поштові сповіщення</a>' +
     "</div>";
 
   var cursorLayer = document.getElementById("customCursorLayer");
@@ -95,7 +95,7 @@
     itemsEl.innerHTML = trackedIds.map(function (id) {
       var item = db.byId[id];
       if (!item) return "";
-      var href = "product.html?id=" + encodeURIComponent(item.id);
+      var href = utils.pageUrl("product.html?id=" + encodeURIComponent(item.id));
       return (
         '<div class="watchlist-item">' +
           '<a href="' + href + '">' +

@@ -41,12 +41,17 @@ window.MuslifyUtils = (function () {
     return (window.MUSLIFY_ASSET_BASE || "") + String(path || "");
   }
 
+  function pageUrl(path) {
+    return (window.MUSLIFY_SITE_BASE || "") + String(path || "");
+  }
+
   return {
     escapeHtml: escapeHtml,
     formatUah: formatUah,
     pluralizeShops: pluralizeShops,
     pluralizeOffers: pluralizeOffers,
-    assetUrl: assetUrl
+    assetUrl: assetUrl,
+    pageUrl: pageUrl
   };
 })();
 

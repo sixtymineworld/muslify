@@ -50,7 +50,7 @@
       text: "Під ваш запит найкраще підходить " + best.brand + " " + best.name + ": є у " + pluralizeShops(best.shops) + "," + diffText,
       model: best.brand + " " + best.name,
       sub: "від " + formatUah(best.price) + (topStores ? " · " + topStores : ""),
-      href: "product.html?id=" + encodeURIComponent(best.id)
+      href: utils.pageUrl("product.html?id=" + encodeURIComponent(best.id))
     };
   }
 

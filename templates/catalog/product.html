@@ -27,6 +27,7 @@
       var el = document.getElementById("muslify-catalog-data");
       if (!el) return;
       window.MUSLIFY_ASSET_BASE = "/static/";
+      window.MUSLIFY_SITE_BASE = "/";
       var payload = JSON.parse(el.textContent);
       var all = payload.items || [];
       var byId = payload.byId || {};
@@ -69,16 +70,16 @@
         </nav>
       </div>
 
-      <a href="index.html" class="brand-logo" aria-label="muslify, на головну">muslify</a>
+      <a href="/index.html" class="brand-logo" aria-label="muslify, на головну">muslify</a>
 
       <div class="header-actions">
-        <a href="strings.html" class="icon-btn" aria-label="До каталогу">
+        <a href="/strings.html" class="icon-btn" aria-label="До каталогу">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/>
             <line x1="16.2" y1="16.2" x2="21" y2="21"/>
           </svg>
         </a>
-        <a href="index.html#price-history" class="icon-btn hide-xs" aria-label="Історія цін">
+        <a href="/index.html#price-history" class="icon-btn hide-xs" aria-label="Історія цін">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <polyline points="3 17 9 11 13 15 21 7"/>
             <polyline points="16 7 21 7 21 12"/>
@@ -107,18 +108,18 @@
         <div>
           <p class="mega-col-title">Категорії</p>
           <ul class="mega-list">
-            <li><a href="strings.html#acoustic">Акустичні гітари</a></li>
-            <li><a href="strings.html#electric">Електрогітари</a></li>
-            <li><a href="strings.html#bass">Бас-гітари</a></li>
-            <li><a href="strings.html#classical">Класичні гітари</a></li>
+            <li><a href="/strings.html#acoustic">Акустичні гітари</a></li>
+            <li><a href="/strings.html#electric">Електрогітари</a></li>
+            <li><a href="/strings.html#bass">Бас-гітари</a></li>
+            <li><a href="/strings.html#classical">Класичні гітари</a></li>
           </ul>
         </div>
         <div>
           <p class="mega-col-title">Бренди</p>
           <ul class="mega-list">
-            <li><a href="strings.html">Yamaha</a></li>
-            <li><a href="strings.html">Fender</a></li>
-            <li><a href="strings.html">Taylor</a></li>
+            <li><a href="/strings.html">Yamaha</a></li>
+            <li><a href="/strings.html">Fender</a></li>
+            <li><a href="/strings.html">Taylor</a></li>
           </ul>
         </div>
       </div>
@@ -132,16 +133,16 @@
         <div>
           <p class="mega-col-title">Типи</p>
           <ul class="mega-list">
-            <li><a href="index.html#products">Цифрові піаніно</a></li>
-            <li><a href="index.html#products">Сценічні синтезатори</a></li>
-            <li><a href="index.html#products">MIDI-клавіатури</a></li>
+            <li><a href="/index.html#products">Цифрові піаніно</a></li>
+            <li><a href="/index.html#products">Сценічні синтезатори</a></li>
+            <li><a href="/index.html#products">MIDI-клавіатури</a></li>
           </ul>
         </div>
         <div>
           <p class="mega-col-title">Бренди</p>
           <ul class="mega-list">
-            <li><a href="index.html#products">Roland</a></li>
-            <li><a href="index.html#products">Korg</a></li>
+            <li><a href="/index.html#products">Roland</a></li>
+            <li><a href="/index.html#products">Korg</a></li>
           </ul>
         </div>
       </div>
@@ -155,15 +156,15 @@
         <div>
           <p class="mega-col-title">Ударні</p>
           <ul class="mega-list">
-            <li><a href="index.html#products">Акустичні установки</a></li>
-            <li><a href="index.html#products">Набори тарілок</a></li>
+            <li><a href="/index.html#products">Акустичні установки</a></li>
+            <li><a href="/index.html#products">Набори тарілок</a></li>
           </ul>
         </div>
         <div>
           <p class="mega-col-title">Підсилювачі</p>
           <ul class="mega-list">
-            <li><a href="index.html#products">Лампові комбо</a></li>
-            <li><a href="index.html#products">Гітарні кабінети</a></li>
+            <li><a href="/index.html#products">Лампові комбо</a></li>
+            <li><a href="/index.html#products">Гітарні кабінети</a></li>
           </ul>
         </div>
       </div>
@@ -257,7 +258,7 @@
     <section class="pdp-related" aria-labelledby="relatedHeading">
       <div class="pdp-related-head">
         <h2 class="pdp-related-title" id="relatedHeading">Інші моделі в цьому розділі</h2>
-        <a href="strings.html" class="link-underlined">Увесь каталог</a>
+        <a href="/strings.html" class="link-underlined">Увесь каталог</a>
       </div>
       <div class="collection-grid" id="pdpRelatedGrid"></div>
     </section>
@@ -266,45 +267,45 @@
   <footer class="site-footer">
     <div class="footer-columns">
       <div>
-        <a href="index.html" class="brand-logo">muslify</a>
+        <a href="/index.html" class="brand-logo">muslify</a>
         <p class="footer-brand-note">Порівняння цін на музичні інструменти та студійне залізо в українських магазинах.</p>
       </div>
 
       <div>
         <h2 class="footer-heading">Струнні</h2>
         <ul class="footer-links">
-          <li><a href="strings.html#acoustic">Акустичні гітари</a></li>
-          <li><a href="strings.html#electric">Електрогітари</a></li>
-          <li><a href="strings.html#bass">Бас-гітари</a></li>
-          <li><a href="strings.html#classical">Класичні гітари</a></li>
+          <li><a href="/strings.html#acoustic">Акустичні гітари</a></li>
+          <li><a href="/strings.html#electric">Електрогітари</a></li>
+          <li><a href="/strings.html#bass">Бас-гітари</a></li>
+          <li><a href="/strings.html#classical">Класичні гітари</a></li>
         </ul>
       </div>
 
       <div>
         <h2 class="footer-heading">Інші розділи</h2>
         <ul class="footer-links">
-          <li><a href="index.html#products">Роялі та клавішні</a></li>
-          <li><a href="index.html#products">Ударні та тарілки</a></li>
-          <li><a href="index.html#products">Підсилювачі й кабінети</a></li>
-          <li><a href="index.html#price-history">Динаміка за 12 місяців</a></li>
+          <li><a href="/index.html#products">Роялі та клавішні</a></li>
+          <li><a href="/index.html#products">Ударні та тарілки</a></li>
+          <li><a href="/index.html#products">Підсилювачі й кабінети</a></li>
+          <li><a href="/index.html#price-history">Динаміка за 12 місяців</a></li>
         </ul>
       </div>
 
       <div>
         <h2 class="footer-heading">Магазинам</h2>
         <ul class="footer-links">
-          <li><a href="index.html#how-it-works">Додати прайс-лист</a></li>
-          <li><a href="index.html#how-it-works">Умови для магазинів</a></li>
-          <li><a href="index.html#how-it-works">Оновлення прайсів</a></li>
+          <li><a href="/index.html#how-it-works">Додати прайс-лист</a></li>
+          <li><a href="/index.html#how-it-works">Умови для магазинів</a></li>
+          <li><a href="/index.html#how-it-works">Оновлення прайсів</a></li>
         </ul>
       </div>
 
       <div>
         <h2 class="footer-heading">Про сервіс</h2>
         <ul class="footer-links">
-          <li><a href="index.html#how-it-works">Хто ми</a></li>
-          <li><a href="index.html#newsletter">Зв'язатися з редакцією</a></li>
-          <li><a href="index.html">На головну</a></li>
+          <li><a href="/index.html#how-it-works">Хто ми</a></li>
+          <li><a href="/index.html#newsletter">Зв'язатися з редакцією</a></li>
+          <li><a href="/index.html">На головну</a></li>
         </ul>
       </div>
     </div>

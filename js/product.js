@@ -27,13 +27,13 @@
 
   document.title = currentProduct.brand + " " + currentProduct.name + " | muslify";
 
-  var catRootHref = currentProduct.category === "strings" ? "strings.html" : "index.html#products";
+  var catRootHref = currentProduct.category === "strings" ? utils.pageUrl("strings.html") : utils.pageUrl("index.html#products");
   var subcatHref = currentProduct.category === "strings"
-    ? "strings.html#" + encodeURIComponent(currentProduct.subcat)
-    : "index.html#products";
+    ? utils.pageUrl("strings.html#" + encodeURIComponent(currentProduct.subcat))
+    : utils.pageUrl("index.html#products");
 
   document.getElementById("pdpBreadcrumbs").innerHTML =
-    '<a href="index.html">Головна</a>' +
+    '<a href="' + utils.pageUrl("index.html") + '">Головна</a>' +
     "<span>/</span>" +
     '<a href="' + catRootHref + '">' + esc(currentProduct.categoryLabel) + "</a>" +
     "<span>/</span>" +
@@ -226,7 +226,7 @@
   var related = sameCat.concat(fallbackOther).slice(0, 4);
 
   document.getElementById("pdpRelatedGrid").innerHTML = related.map(function (item) {
-    var href = "product.html?id=" + encodeURIComponent(item.id);
+    var href = utils.pageUrl("product.html?id=" + encodeURIComponent(item.id));
     var safeBrand = esc(item.brand);
     var safeName = esc(item.name);
     return (
