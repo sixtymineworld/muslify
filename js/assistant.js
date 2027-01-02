@@ -1,15 +1,58 @@
 (function () {
   "use strict";
 
-  var utils = window.MuslifyUtils || {};
-  var esc = utils.escapeHtml || function (s) { return String(s); };
+  var utils = window.MuslifyUtils;
+  var esc = utils.escapeHtml;
+  var formatUah = utils.formatUah;
+  var pluralizeShops = utils.pluralizeShops;
 
-  var PROTOTYPE_REPLY = {
-    text: "Зараз найвигідніше брати Yamaha FG830 Natural: цільна ялинова дека, є в наявності у 18 магазинах, а мінімальна ціна за місяць впала на 1 850 ₴ (нижче середньорічної).",
-    model: "Yamaha FG830 Natural",
-    sub: "від 14 350 ₴ · Музторг, JAM, Soundmaster",
-    href: "product.html?id=yamaha-fg830"
-  };
+  function pickRecommendation(query) {
+    var catalog = (window.MuslifyProducts && window.MuslifyProducts.all) || [];
+    if (!catalog.length) return null;
+
+    var q = query.toLowerCase();
+    var budgetMatch = q.replace(/\s+/g, "").match(/(\d{4,6})/);
+    var maxBudget = budgetMatch ? Number(budgetMatch[1]) : 0;
+
+    var categoryMap = [
+      { re: /акуст|фолк|дредноут/, subcat: "acoustic" },
+      { re: /електр|телекастер|страт/, subcat: "electric" },
+      { re: /бас|bass/, subcat: "bass" },
+      { re: /класич|нейлон/, subcat: "classical" },
+      { re: /піан|клавіш|синт|midi|контрол/, category: "keys" },
+      { re: /удар|барабан|таріл/, category: "drums" },
+      { re: /комбо|підсил|ламп|amp/, category: "amps" }
+    ];
+
+    var target = categoryMap.find(function (m) { return m.re.test(q); });
+    var pool = catalog.filter(function (item) {
+      if (maxBudget && item.price > maxBudget) return false;
+      if (target && target.subcat) return item.subcat === target.subcat;
+      if (target && target.category) return item.category === target.category;
+      return true;
+    });
+
+    if (!pool.length) pool = catalog;
+
+    pool = pool.slice().sort(function (a, b) {
+      return (b.discountPct - a.discountPct) || (a.popularRank - b.popularRank);
+    });
+
+    var best = pool[0];
+    var topStores = (best.offers || []).slice(0, 3).map(function (o) {
+      return o.storeName.split(" ")[0];
+    }).join(", ");
+    var diffText = best.oldPrice > best.price
+      ? " ціна впала на " + formatUah(best.oldPrice - best.price) + " (−" + best.discountPct + "%)."
+      : " одна з найпопулярніших моделей у каталозі.";
+
+    return {
+      text: "Під ваш запит найкраще підходить " + best.brand + " " + best.name + ": є у " + pluralizeShops(best.shops) + "," + diffText,
+      model: best.brand + " " + best.name,
+      sub: "від " + formatUah(best.price) + (topStores ? " · " + topStores : ""),
+      href: "product.html?id=" + encodeURIComponent(best.id)
+    };
+  }
 
   var root = document.createElement("aside");
   root.className = "assistant-widget";
@@ -92,18 +135,21 @@
 
     if (pendingTimer) clearTimeout(pendingTimer);
     pendingTimer = setTimeout(function () {
+      var rec = pickRecommendation(query);
       var replyEntry = document.createElement("div");
       replyEntry.className = "assistant-msg assistant-msg--reply";
-      replyEntry.innerHTML =
-        '<span class="assistant-role assistant-brand">muslify</span>' +
-        '<p class="assistant-text">' + esc(PROTOTYPE_REPLY.text) + "</p>" +
-        '<div class="assistant-rec-card">' +
-          '<div class="assistant-rec-meta">' +
-            "<strong>" + esc(PROTOTYPE_REPLY.model) + "</strong>" +
-            "<span>" + esc(PROTOTYPE_REPLY.sub) + "</span>" +
-          "</div>" +
-          '<a href="' + PROTOTYPE_REPLY.href + '" class="assistant-rec-link">Ціни</a>' +
-        "</div>";
+      replyEntry.innerHTML = rec
+        ? '<span class="assistant-role assistant-brand">muslify</span>' +
+          '<p class="assistant-text">' + esc(rec.text) + "</p>" +
+          '<div class="assistant-rec-card">' +
+            '<div class="assistant-rec-meta">' +
+              "<strong>" + esc(rec.model) + "</strong>" +
+              "<span>" + esc(rec.sub) + "</span>" +
+            "</div>" +
+            '<a href="' + rec.href + '" class="assistant-rec-link">Ціни</a>' +
+          "</div>"
+        : '<span class="assistant-role assistant-brand">muslify</span>' +
+          '<p class="assistant-text">Каталог тимчасово порожній — спробуйте пізніше.</p>';
       logEl.appendChild(replyEntry);
       logEl.scrollTop = logEl.scrollHeight;
       pendingTimer = null;

@@ -10,16 +10,12 @@ from .services import build_catalog_payload, get_instruments_queryset, serialize
 
 
 def index_view(request: HttpRequest) -> HttpResponse:
-    instruments = list(get_instruments_queryset())
-    payload = {
-        'items': [serialize_instrument(inst) for inst in instruments],
-    }
-    payload['byId'] = {item['id']: item for item in payload['items']}
+    payload = build_catalog_payload()
     return render(
         request,
         'catalog/index.html',
         {
-            'instruments': instruments[:8],
+            'instruments': payload['items'][:8],
             'catalog_json': payload,
         },
     )

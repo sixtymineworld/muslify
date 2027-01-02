@@ -4,8 +4,9 @@
   var header = document.getElementById("siteHeader");
   if (!header) return;
 
-  var utils = window.MuslifyUtils || {};
-  var esc = utils.escapeHtml || function (s) { return String(s); };
+  var utils = window.MuslifyUtils;
+  var esc = utils.escapeHtml;
+  var assetUrl = utils.assetUrl;
 
   var heroSection = document.querySelector(".hero");
   var productsSection = document.getElementById("products");
@@ -171,7 +172,7 @@
       buildColHtml(d.col4, d.filter) +
       '<a href="' + featHref + '" class="mega-feature"' + featJump + ">" +
         '<div class="mega-feature-visual">' +
-          '<img src="' + esc((window.MUSLIFY_ASSET_BASE || "") + d.image) + '" alt="' + esc(d.imageAlt) + '" loading="lazy" decoding="async">' +
+          '<img src="' + esc(assetUrl(d.image)) + '" alt="' + esc(d.imageAlt) + '" loading="lazy" decoding="async">' +
         "</div>" +
         '<div class="mega-feature-meta">' +
           "<strong>" + esc(d.badge) + "</strong>" +

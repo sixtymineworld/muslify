@@ -20,29 +20,33 @@ window.MuslifyUtils = (function () {
     return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₴";
   }
 
-  function pluralizeShops(count) {
+  function pluralizeUk(count, one, few, many) {
     var n = Math.abs(Number(count) || 0);
     var mod10 = n % 10;
     var mod100 = n % 100;
-    if (mod10 === 1 && mod100 !== 11) return n + " магазин";
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + " магазини";
-    return n + " магазинів";
+    if (mod10 === 1 && mod100 !== 11) return n + " " + one;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + " " + few;
+    return n + " " + many;
+  }
+
+  function pluralizeShops(count) {
+    return pluralizeUk(count, "магазин", "магазини", "магазинів");
   }
 
   function pluralizeOffers(count) {
-    var n = Math.abs(Number(count) || 0);
-    var mod10 = n % 10;
-    var mod100 = n % 100;
-    if (mod10 === 1 && mod100 !== 11) return n + " пропозицію";
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + " пропозиції";
-    return n + " пропозицій";
+    return pluralizeUk(count, "пропозицію", "пропозиції", "пропозицій");
+  }
+
+  function assetUrl(path) {
+    return (window.MUSLIFY_ASSET_BASE || "") + String(path || "");
   }
 
   return {
     escapeHtml: escapeHtml,
     formatUah: formatUah,
     pluralizeShops: pluralizeShops,
-    pluralizeOffers: pluralizeOffers
+    pluralizeOffers: pluralizeOffers,
+    assetUrl: assetUrl
   };
 })();
 
@@ -108,6 +112,11 @@ window.MuslifyData = {
   monthsUk: [
     "Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень",
     "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"
+  ],
+
+  monthsShortUk: [
+    "Січ", "Лют", "Бер", "Кві", "Тра", "Чер",
+    "Лип", "Сер", "Вер", "Жов", "Лис", "Гру"
   ],
 
   chartSeries: {

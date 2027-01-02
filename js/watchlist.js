@@ -2,13 +2,17 @@
   "use strict";
 
   var STORAGE_KEY = "muslify_watchlist_v1";
-  var DEFAULT_IDS = ["yamaha-fg830", "roland-fp30x", "fender-68-princeton"];
 
   var db = window.MuslifyProducts;
-  var utils = window.MuslifyUtils || {};
-  var esc = utils.escapeHtml || function (s) { return String(s); };
-  var formatUah = utils.formatUah || function (n) { return n + " ₴"; };
-  var pluralizeShops = utils.pluralizeShops || function (n) { return n + " магазинів"; };
+  var utils = window.MuslifyUtils;
+  var esc = utils.escapeHtml;
+  var formatUah = utils.formatUah;
+  var pluralizeShops = utils.pluralizeShops;
+
+  function getDefaultIds() {
+    var all = (db && db.all) || [];
+    return all.slice(0, 3).map(function (item) { return item.id; });
+  }
 
   function loadIds() {
     try {
@@ -20,7 +24,7 @@
         }
       }
     } catch (e) {}
-    return DEFAULT_IDS.slice();
+    return getDefaultIds();
   }
 
   function saveIds(ids) {

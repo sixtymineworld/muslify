@@ -4,10 +4,10 @@
   var gridEl = document.getElementById("collectionGrid");
   if (!gridEl) return;
 
-  var utils = window.MuslifyUtils || {};
-  var formatUah = utils.formatUah || function (n) { return n + " ₴"; };
-  var esc = utils.escapeHtml || function (s) { return String(s); };
-  var pluralizeShops = utils.pluralizeShops || function (n) { return n + " магазинів"; };
+  var utils = window.MuslifyUtils;
+  var formatUah = utils.formatUah;
+  var esc = utils.escapeHtml;
+  var pluralizeShops = utils.pluralizeShops;
 
   var ITEMS = (window.MuslifyProducts && window.MuslifyProducts.byCategory("strings")) || [];
   var VALID_SUBCATS = ["all", "acoustic", "electric", "bass", "classical"];

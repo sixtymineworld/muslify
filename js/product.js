@@ -5,13 +5,13 @@
   var storeListEl = document.getElementById("pdpStoreList");
   if (!db || !storeListEl) return;
 
-  var utils = window.MuslifyUtils || {};
-  var formatUah = utils.formatUah || function (n) { return n + " ₴"; };
-  var esc = utils.escapeHtml || function (s) { return String(s); };
-  var pluralizeShops = utils.pluralizeShops || function (n) { return n + " магазинів"; };
-  var pluralizeOffers = utils.pluralizeOffers || function (n) { return n + " пропозицій"; };
+  var utils = window.MuslifyUtils;
+  var formatUah = utils.formatUah;
+  var esc = utils.escapeHtml;
+  var pluralizeShops = utils.pluralizeShops;
+  var pluralizeOffers = utils.pluralizeOffers;
 
-  var MONTHS_SHORT = ["Січ", "Лют", "Бер", "Кві", "Тра", "Чер", "Лип", "Сер", "Вер", "Жов", "Лис", "Гру"];
+  var MONTHS_SHORT = (window.MuslifyData && window.MuslifyData.monthsShortUk) || [];
 
   function getRequestedProductId() {
     var params = new URLSearchParams(window.location.search);
@@ -19,7 +19,7 @@
     if (id && db.byId[id]) return id;
     var hashId = window.location.hash.replace("#", "");
     if (hashId && db.byId[hashId]) return hashId;
-    return "yamaha-fg830";
+    return (db.all[0] && db.all[0].id) || "";
   }
 
   var currentProduct = db.byId[getRequestedProductId()];

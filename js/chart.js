@@ -4,9 +4,9 @@
   var chartSvg = document.getElementById("priceChartSvg");
   if (!chartSvg) return;
 
-  var utils = window.MuslifyUtils || {};
-  var formatUah = utils.formatUah || function (n) { return n + " ₴"; };
-  var esc = utils.escapeHtml || function (s) { return String(s); };
+  var utils = window.MuslifyUtils;
+  var formatUah = utils.formatUah;
+  var esc = utils.escapeHtml;
 
   var monthsUk = (window.MuslifyData && window.MuslifyData.monthsUk) || [];
   var chartSeries = (window.MuslifyData && window.MuslifyData.chartSeries) || {};
