@@ -7,7 +7,8 @@
   var utils = window.MuslifyUtils;
   var esc = utils.escapeHtml;
   var assetUrl = utils.assetUrl;
-  var pageUrl = utils.pageUrl;
+  var pageUrl = utils.pageUrl || function (p) { return String(p || ""); };
+  var routes = window.MUSLIFY_ROUTES || {};
 
   var heroSection = document.querySelector(".hero");
   var productsSection = document.getElementById("products");
@@ -143,8 +144,8 @@
   window.addEventListener("load", measureLayout, { once: true });
 
   function targetHrefForFilter(filterKey) {
-    if (filterKey === "strings") return pageUrl("strings.html");
-    return productsSection ? "#products" : pageUrl("index.html#products");
+    if (filterKey === "strings") return routes.strings || pageUrl("strings.html");
+    return productsSection ? "#products" : (routes.index || pageUrl("index.html")) + "#products";
   }
 
   function buildColHtml(colTuple, filterKey) {
@@ -220,13 +221,19 @@
     syncScrollVisuals();
   }
 
+  var lastHoverOpenAt = 0;
+
   navTriggers.forEach(function (btn) {
     var key = btn.getAttribute("data-mega");
     btn.addEventListener("mouseenter", function () {
-      openMega(key);
+      if (activeMegaKey !== key) {
+        lastHoverOpenAt = Date.now();
+        openMega(key);
+      }
     });
     btn.addEventListener("click", function () {
       if (activeMegaKey === key) {
+        if (Date.now() - lastHoverOpenAt < 400) return;
         closeMega();
       } else {
         openMega(key);
